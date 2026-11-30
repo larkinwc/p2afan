@@ -24,7 +24,7 @@ if [ -z "$dest" ]; then
     service_status=0
     state=$(systemctl is-active p2afan.service) || service_status=$?
     case "$state:$service_status" in
-        inactive:3|failed:3|unknown:4) ;;
+        inactive:3|failed:3|unknown:4|inactive:4) ;;
         active:*|activating:*|deactivating:*|reloading:*) fail "service state is '$state'; stop p2afan.service before upgrading" ;;
         *) fail "cannot confirm p2afan.service is stopped (state '$state', status $service_status)" ;;
     esac
